@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+  Design combo: Linear brand tokens × Workbench macrostructure × dark studio theme, Experience mode.
+  Tokens from linear.app DESIGN.md (canvas #010102, ink #f7f8f8, accent lavender-blue #5e6ad2,
+  surface ladder #0f1011 → #191a1b, hairline #23252a, Inter as the open substitute for Linear's
+  proprietary sans). Structure: Hallmark 05 Workbench — pinned identity panel on the left,
+  scrolling work surface on the right. Mode: Impeccable Experience.
+  Layout note: the left character panel stays pinned through the whole scroll so the Sakuga
+  character is visible at every section (split-screen brief).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Md Ismail — MCA student at CMRIT, Bengaluru. Building backend and full-stack products.">
+  <title>Md Ismail — MCA Student, CMRIT Bengaluru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="layout">
+    <!-- Pinned identity panel (Workbench left rail) -->
+    <aside class="rail" aria-label="About Md Ismail">
+      <figure class="character">
+        <img src="assets/character.png" alt="Sakuga-style character portrait of Md Ismail" onerror="this.closest('.character').classList.add('character--missing'); this.remove();">
+      </figure>
+      <div class="rail-identity">
+        <p class="rail-name">Md Ismail</p>
+        <p class="rail-role">MCA student &middot; Backend &amp; full-stack builder</p>
+      </div>
+      <nav class="rail-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="rail-meta">Whitefield, Bengaluru</p>
+    </aside>
+
+    <!-- Scrolling work surface -->
+    <main id="main" class="surface">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-stage" aria-hidden="true">
+          <canvas id="hero-canvas"></canvas>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Available for hire &mdash; internships</p>
+          <h1 id="hero-title">Md Ismail</h1>
+          <p class="hero-sub">MCA student at CMRIT, Bengaluru. I build mobile apps and web tools with React Native, React, and Java &mdash; including an AI food scanner and a finance insights tool.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/resume.pdf" download>Download Resume</a>
+            <a class="btn btn-secondary" href="https://github.com/sinismail">View GitHub</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <p class="hero-contact">devmdismail@gmail.com &middot; +91 9448768611 &middot; Whitefield, Bengaluru</p>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">Student, builder, Bangalore-based.</h2>
+        <p class="lead">MCA 2026&ndash;2028 at CMRIT, Bengaluru, admitted through Karnataka PGCET. B.Voc completed at JSS College of Arts, Science and Commerce, Mysore &mdash; CGPA 7.96/10, last-semester SGPA 9.0. PUC completed 2023 at Government Boys College, Mudigere.</p>
+        <ul class="timeline">
+          <li><span class="timeline-year">2023</span> PUC done &mdash; Government Boys College, Mudigere. B.Voc begins at JSS College, Mysore.</li>
+          <li><span class="timeline-year">2024</span> B.Voc, year two &mdash; JSS College, Mysore.</li>
+          <li><span class="timeline-year">2025</span> B.Voc, final year &mdash; JSS College, Mysore.</li>
+          <li><span class="timeline-year">2026</span> B.Voc done, CGPA 7.96/10. MCA begins at CMRIT, Bengaluru (Karnataka PGCET).</li>
+          <li><span class="timeline-year">2027</span> MCA, year two &mdash; in progress.</li>
+          <li><span class="timeline-year">2028</span> MCA done, expected &mdash; first full-time role.</li>
+        </ul>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <p class="eyebrow">Skills</p>
+        <h2 id="skills-title">What I work with</h2>
+        <ul class="skill-list">
+          <li>Java</li>
+          <li>Python</li>
+          <li>JavaScript / TypeScript</li>
+          <li>C</li>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>React Native</li>
+          <li>Expo</li>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>SQL (MySQL)</li>
+          <li>MongoDB</li>
+          <li>Firebase</li>
+          <li>Supabase</li>
+          <li>Git</li>
+          <li>GitHub</li>
+          <li>REST APIs</li>
+          <li>SEO / GEO</li>
+        </ul>
+        <p class="self-rated">Self-rated confidence, day-to-day use (not exam scores): Java 85% &middot; Python 80% &middot; JavaScript / TypeScript 80% &middot; React &amp; React Native 80%</p>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-title">Selected work</h2>
+        <ul class="project-list">
+          <li class="project-card">
+            <h3>Food Scanner App</h3>
+            <p>AI-powered mobile app that scans product barcodes and explains food quality in plain words &mdash; nutrition and ingredients rated against FSSAI and WHO standards, with AI-generated insights and product ratings.</p>
+            <p class="project-tags">React Native &middot; Expo &middot; Nvidia AI &middot; Supabase &middot; Firebase</p>
+            <a class="project-link" href="https://github.com/sinismail">GitHub profile</a>
+          </li>
+          <li class="project-card">
+            <h3>FinSight</h3>
+            <p>Privacy-focused web app for analysing PDF and CSV bank statements &mdash; interactive spending visualisation, income and expense summaries by category, and AI-generated insights, processed locally so statements stay private.</p>
+            <p class="project-tags">React &middot; TypeScript &middot; Python &middot; Supabase &middot; SQL</p>
+            <a class="project-link" href="https://github.com/sinismail">GitHub profile</a>
+          </li>
+          <li class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>Personal portfolio built with plain HTML, CSS and JavaScript &mdash; several switchable visual styles, a component catalogue, and pages for projects, skills and experience.</p>
+            <p class="project-tags">HTML &middot; CSS &middot; JavaScript</p>
+            <a class="project-link" href="https://mdismail-portfolio.vercel.app">Live site</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-title">Open to internships</h2>
+        <p class="lead">Currently looking for internship opportunities in backend and full-stack development.</p>
+      </section>
+
+      <section id="certifications" aria-labelledby="certifications-title">
+        <h2 id="certifications-title">Certifications</h2>
+        <ul class="cert-list">
+          <li>Mastering Test Automation with Playwright &amp; TypeScript &mdash; Udemy / Industry Certification</li>
+          <li>Predictive Modeling with Python &mdash; Industry Certification</li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Let&rsquo;s talk</h2>
+        <p class="lead">Or reach me directly &mdash; replies usually within a day.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:devmdismail@gmail.com">Email</a><span class="contact-detail">devmdismail@gmail.com</span></li>
+          <li><a href="tel:+919448768611">Phone</a><span class="contact-detail">+91 9448768611</span></li>
+          <li><a href="https://github.com/sinismail">GitHub</a><span class="contact-detail">github.com/sinismail</span></li>
+          <li><a href="https://www.linkedin.com/in/devmdismail">LinkedIn</a><span class="contact-detail">linkedin.com/in/devmdismail</span></li>
+          <li><a href="https://sinismail.github.io/portfolio/">Portfolio</a><span class="contact-detail">sinismail.github.io/portfolio</span></li>
+        </ul>
+        <p class="form-note">Sending opens your own email app with the message filled in &mdash; nothing is stored here.</p>
+      </section>
+
+      <footer class="footer">
+        <p>&copy; 2026 Md Ismail &middot; Whitefield, Bengaluru</p>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="hero.js"></script>
+</body>
+</html>

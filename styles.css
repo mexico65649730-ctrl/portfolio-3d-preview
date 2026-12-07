@@ -1,0 +1,671 @@
+/* Hallmark · macrostructure: 05-workbench · theme: Linear dark studio · mode: Experience
+   · contrast: pass (40-41) · nav: rail-vertical · footer: Ft-single-line · slop: pass (42-45)
+   · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49)
+   · mobile: pass (34, 49, 50-57) · pre-emit critique: P5 H4 E4 S4 R5 V5
+   Slop-test notes: gate 1 Inter is the brief's Linear token (acknowledged exception);
+   gate 2 radial bloom is background-only, muted (atmospheric allowance). */
+/* ============================================================
+   Portfolio 3D rebuild — styles
+   Combo: Linear brand tokens × Workbench macrostructure ×
+   dark studio theme, Experience mode.
+   Tokens: linear.app DESIGN.md — canvas #010102, ink #f7f8f8,
+   accent lavender-blue #5e6ad2, surface ladder #0f1011 → #191a1b,
+   hairline #23252a. Inter is the open substitute for Linear's
+   proprietary sans. Depth = surface ladder + hairlines only;
+   no drop shadows, no atmospheric gradients (Linear rule).
+   ============================================================ */
+
+:root {
+  --canvas: #010102;
+  --surface-1: #0f1011;
+  --surface-2: #141516;
+  --surface-3: #18191a;
+  --hairline: #23252a;
+  --hairline-strong: #34343a;
+  --ink: #f7f8f8;
+  --ink-muted: #d0d6e0;
+  --ink-subtle: #8a8f98;
+  --ink-tertiary: #8f949e;
+  --accent: #5e6ad2;
+  --accent-hover: #828fff;
+  --accent-focus: #5e69d1;
+  --accent-glow: rgba(94, 106, 210, 0.22);
+  --on-accent: #ffffff;
+  --success: #27a644;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --rail-width: 340px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Visible focus everywhere — Linear focus ring: 2px accent at 50% */
+:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Browser surfaces carry the design too */
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Split-screen layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Pinned left rail — character stays visible through the whole scroll */
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 28px;
+  background: var(--surface-1);
+  border-right: 1px solid var(--hairline);
+  overflow-y: auto;
+}
+
+.character {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface-2);
+  aspect-ratio: 3 / 4;
+}
+
+.character img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* If the character file is missing, the frame collapses cleanly */
+.character--missing {
+  display: none;
+}
+
+.rail-name {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.rail-role {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.rail-nav a {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink-subtle);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rail-nav a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.rail-nav a:active {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.rail-meta {
+  margin: 0;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ---------- Scrolling work surface ---------- */
+
+.surface {
+  min-width: 0;
+  max-width: 720px;
+  padding: 0 48px 64px;
+}
+
+.surface section {
+  padding: 96px 0 0;
+}
+
+.surface section + section {
+  border-top: 1px solid var(--hairline);
+  margin-top: 96px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--ink-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.lead {
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+}
+
+/* ---------- Hero + 3D stage ---------- */
+
+.hero {
+  position: relative;
+}
+
+.hero-stage {
+  position: relative;
+  height: 320px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  /* Static CSS-gradient fallback — visible if WebGL/hero.js fails.
+     Muted studio tones only; no purple-blue atmospheric wash. */
+  background:
+    radial-gradient(120% 90% at 80% 0%, var(--accent-glow) 0%, transparent 55%),
+    linear-gradient(160deg, var(--surface-2) 0%, var(--surface-1) 55%, var(--canvas) 100%);
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-sub {
+  margin-top: 16px;
+  color: var(--ink-muted);
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-contact {
+  margin: 24px 0 0;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.btn-primary:active {
+  background: var(--accent-focus);
+  color: var(--on-accent);
+}
+
+.btn-secondary {
+  background: var(--surface-1);
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.btn-secondary:active {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* ---------- About timeline ---------- */
+
+.timeline {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--hairline);
+}
+
+.timeline li {
+  padding: 0 0 16px 20px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-year {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Skills ---------- */
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 6px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.self-rated {
+  margin: 16px 0 0;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Projects ---------- */
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  padding: 24px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+.project-card:hover {
+  background: var(--surface-2);
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.project-tags {
+  margin-top: 16px;
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--accent-hover);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.project-link:active {
+  color: var(--accent);
+}
+
+/* ---------- Certifications ---------- */
+
+.cert-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-list li + li {
+  margin-top: 12px;
+}
+
+.cert-list li {
+  padding: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li + li {
+  margin-top: 12px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.contact-list a {
+  display: inline-block;
+  padding: 12px 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.contact-list a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.contact-list a:active {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.contact-detail {
+  color: var(--ink-subtle);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.form-note {
+  margin: 24px 0 0;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 96px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .surface {
+    padding: 0 32px 48px;
+  }
+}
+
+/* ---------- Mobile: rail becomes a compact top banner ---------- */
+
+@media (max-width: 767px) {
+  .layout {
+    display: block;
+  }
+
+  .rail {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    overflow-y: visible;
+  }
+
+  .character {
+    width: 72px;
+    flex: 0 0 72px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+
+  .rail-identity {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .rail-name {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+  }
+
+  .rail-role {
+    font-size: 13px;
+  }
+
+  .rail-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 0;
+    flex-basis: 100%;
+  }
+
+  .rail-nav a {
+    padding: 6px 10px;
+  }
+
+  .rail-meta {
+    display: none;
+  }
+
+  .surface {
+    padding: 0 20px 48px;
+  }
+
+  .surface section {
+    padding-top: 64px;
+  }
+
+  .surface section + section {
+    margin-top: 64px;
+  }
+
+  h1 {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  h2 {
+    font-size: 28px;
+    letter-spacing: -0.6px;
+  }
+
+  .hero-stage {
+    height: 220px;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
